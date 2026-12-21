@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local reference material and screenshot tooling (not part of the deliverable)
+/ref/
+/scripts/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

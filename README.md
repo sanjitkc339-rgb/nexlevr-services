@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nexlevr — Services Section Rebuild
 
-## Getting Started
+**Quest 01 · Nexlevr AI-Native Full-Stack internship** — "Rebuild a Nexlevr section":
+copy one section of [nexlevr.app](https://www.nexlevr.app) from scratch in Next.js + Tailwind CSS and keep it responsive down to phone width.
 
-First, run the development server:
+This repo rebuilds the **"Four practices. One studio."** services section — the four expanding practice cards (*Automate, Elevate, Amplify, Build*).
+
+| | |
+| --- | --- |
+| **Live** | https://sanjitkc339-rgb.github.io/nexlevr-services/ |
+| **Original section** | https://www.nexlevr.app/#services |
+| **Stack** | Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · TypeScript |
+
+![Desktop preview](docs/preview-desktop.png)
+
+![Mobile preview](docs/preview-mobile.png)
+
+## What's inside
+
+- **Desktop (1024px+)** — four cards in a row. The active card grows (`flex-grow: 4.4` vs `1`) over 700ms with a soft red corner glow, its big gradient wordmark, tagline, description, capability pills and links sliding in. Collapsed cards stay as rails with the practice name set vertically. Switch cards by hover, click, `Tab` focus, or `Enter` / `Space`.
+- **Mobile & tablet** — the same four practices become a vertical accordion. One card is open at a time, expands with a `grid-template-rows` transition, and the `+` badge rotates into a red `×`.
+- **Scroll reveal** — eyebrow line scales in, headline words rise one by one out of a mask, and the cards fade up once the section enters the viewport (IntersectionObserver, runs once). All motion is disabled under `prefers-reduced-motion`.
+- **Header & footer** — frosted pill navigation with a working mobile menu (`Esc` closes it), plus a short credit footer.
+- **Matched light palette** — sampled from the live site: sand `#f3ebe1`, paper `#f6f3ee`, ink `#17140f`, brand red `#d23434`, and the wordmark gradient `#a8211a → #d7372a → #ea6a2a` on a faint dot grid.
+- **Typography** — Satoshi (self-hosted via `next/font/local`, from Fontshare), Instrument Serif for the italic accent, Geist Mono for labels (both via `next/font/google`).
+- **Accessibility** — real `<button>` elements with `aria-expanded` / `aria-controls` on mobile, keyboard-operable cards with `aria-expanded` on desktop, off-screen panels are `inert` and their links removed from the tab order, visible focus rings.
+
+| Hover state | Mobile menu |
+| --- | --- |
+| ![Hover state](docs/preview-desktop-hover.png) | ![Mobile menu](docs/preview-mobile-menu.png) |
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Lint:
 
-## Learn More
+```bash
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+  fonts/                 Satoshi woff2 files (400 / 500 / 700 / 900)
+  globals.css            Tailwind v4 theme tokens, red gradient text, reveal + ripple keyframes
+  layout.tsx             Fonts and metadata
+  page.tsx               Header + services section + credit footer
+components/
+  SiteHeader.tsx         Frosted pill nav with mobile dropdown
+  ServicesSection.tsx    The rebuilt section (desktop expanding cards + mobile accordion)
+lib/
+  site.ts                Links, base path, nav items
+public/
+  nexlevr-mark.png       Nexlevr wordmark
+  nexlevr-symbol.png     Favicon
+.github/workflows/
+  deploy-pages.yml       Builds a static export and deploys to GitHub Pages
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+- **GitHub Pages (live now)** — every push to `main` runs [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml). The workflow builds with `STATIC_EXPORT=true` and `NEXT_PUBLIC_BASE_PATH=/nexlevr-services`, then publishes `out/` via GitHub Pages.
+- **Vercel** — import this repo at [vercel.com/new](https://vercel.com/new) (no environment variables needed), or run `npx vercel --prod` from the project root. The regular Next.js build is used, so `output: "export"` stays off.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- This is an unofficial rebuild made for the Nexlevr internship quest. The original design, copy and brand assets belong to [Nexlevr](https://www.nexlevr.app); not affiliated with or endorsed by Nexlevr.
+- "Learn more" links and the header nav point to the matching pages on nexlevr.app so the demo stays connected to the real site.
