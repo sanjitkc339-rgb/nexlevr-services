@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+
+  --color-paper: #f6f3ee;
+  --color-sand: #f3ebe1;
+  --color-ink: #17140f;
+  --color-brand: #d23434;
+  --color-ember: #ea6a2a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgba(210, 52, 52, 0.18);
+  color: var(--color-ink);
+}
+
+/* Red-to-orange gradient wordmark text (light theme values from nexlevr.app) */
+.red-text {
+  color: transparent;
+  background-image: linear-gradient(100deg, #a8211a 0%, #d7372a 45%, #ea6a2a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ---------------------------------- */
+/* Scroll-reveal choreography          */
+/* ---------------------------------- */
+
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block: 0.22em;
+  margin-block: -0.22em;
+}
+
+.reveal-word {
+  display: inline-block;
+  padding-right: 0.08em;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  transform: translateY(110%) rotate(4deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+[data-revealed="true"] .reveal-word {
+  transform: translateY(0) rotate(0deg);
+}
+
+.reveal-line {
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+[data-revealed="true"] .reveal-line {
+  transform: scaleX(1);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.8s ease 0.2s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+[data-revealed="true"] .reveal-fade {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-cards {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+[data-revealed="true"] .reveal-cards {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Menu button ripple (mobile header) */
+.menu-ripple {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 90, 78, 0.7);
+  animation: menu-ripple 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes menu-ripple {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-word,
+  .reveal-line,
+  .reveal-fade,
+  .reveal-cards {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .menu-ripple {
+    display: none;
+  }
 }
