@@ -7,7 +7,8 @@ This repo rebuilds the **"Four practices. One studio."** services section — th
 
 | | |
 | --- | --- |
-| **Live** | https://sanjitkc339-rgb.github.io/nexlevr-services/ |
+| **Live (Vercel, Hobby plan)** | https://nexlevr-services.vercel.app/ |
+| **Mirror (GitHub Pages)** | https://sanjitkc339-rgb.github.io/nexlevr-services/ |
 | **Original section** | https://www.nexlevr.app/#services |
 | **Stack** | Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · TypeScript |
 
@@ -72,8 +73,8 @@ public/
 
 ## Deployment
 
-- **GitHub Pages (live now)** — every push to `main` runs [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml). The workflow builds with `STATIC_EXPORT=true` and `NEXT_PUBLIC_BASE_PATH=/nexlevr-services`, then publishes `out/` via GitHub Pages.
-- **Vercel** — import this repo at [vercel.com/new](https://vercel.com/new) (no environment variables needed), or run `npx vercel --prod` from the project root. The regular Next.js build is used, so `output: "export"` stays off.
+- **Vercel (live now, Hobby plan)** — https://nexlevr-services.vercel.app/ is deployed with `npx vercel deploy --prod`. To auto-deploy on every push, connect the repo from **Vercel → Project → Settings → Git** (installs the Vercel GitHub App) or import it at [vercel.com/new](https://vercel.com/new). The regular Next.js build is used, so `output: "export"` stays off and no environment variables are required.
+- **GitHub Pages (mirror)** — every push to `main` runs [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml). The workflow builds with `STATIC_EXPORT=true` and `NEXT_PUBLIC_BASE_PATH=/nexlevr-services`, then publishes `out/` via GitHub Pages.
 
 ## Notes
 

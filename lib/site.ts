@@ -6,8 +6,7 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const SITE = {
   liveUrl:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://sanjitkc339-rgb.github.io/nexlevr-services",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexlevr-services.vercel.app",
   originalUrl: "https://www.nexlevr.app",
   repoUrl: "https://github.com/sanjitkc339-rgb/nexlevr-services",
   whatsappUrl: "https://wa.me/917603914829?text=Hi%20NexLevr",
